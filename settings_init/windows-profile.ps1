@@ -19,14 +19,17 @@ function Install-InitProfile {
     }
     Set-InitFile $theme $json
     Set-InitFile "$target\profile.ps1" ([IO.File]::ReadAllText("$PSScriptRoot\profile.ps1"))
-    # Windows PowerShell 5.1 ships with PSReadLine 2.0, which lacks prediction.
-    # Use the 5.1-compatible module bundled with pwsh, local to this profile.
-    if (!(Test-Path -LiteralPath "$target\PSReadLine\PSReadLine.psd1")) {
-        $module = pwsh.exe -NoProfile -NonInteractive -Command '(Get-Module -ListAvailable PSReadLine | Select-Object -First 1).Path'
+    # Let Windows PowerShell discover a compatible PSReadLine before it runs
+    # the profile. Leave existing user modules and newer installations alone.
+    $readLineDir = "$documents\WindowsPowerShell\Modules\PSReadLine"
+    $installed = powershell.exe -NoProfile -NonInteractive -Command '[string](Get-Module -ListAvailable PSReadLine | Select-Object -First 1).Version'
+    if ((!$installed -or [version]$installed -lt [version]'2.1') -and !(Test-Path -LiteralPath $readLineDir)) {
+        $module = pwsh.exe -NoProfile -NonInteractive -Command '(Join-Path $PSHOME Modules\PSReadLine\PSReadLine.psd1)'
         if ($module -and (Test-Path -LiteralPath $module)) {
             $manifest = Import-PowerShellDataFile -LiteralPath $module
             if ([version]$manifest.PowerShellVersion -le [version]'5.1' -and [version]$manifest.ModuleVersion -ge [version]'2.1') {
-                Copy-Item -LiteralPath (Split-Path $module) -Destination "$target\PSReadLine" -Recurse
+                [void][IO.Directory]::CreateDirectory($readLineDir)
+                Copy-Item -LiteralPath (Split-Path $module) -Destination "$readLineDir\$($manifest.ModuleVersion)" -Recurse
             }
         }
     }

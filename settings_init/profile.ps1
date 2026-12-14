@@ -23,13 +23,11 @@ if ($initConda -and (Test-Path -LiteralPath $initConda) -and !(Get-Module Conda)
     $hook = & $initConda shell.powershell hook | Out-String
     if ($LASTEXITCODE -eq 0 -and $hook) { Invoke-Expression $hook }
 }
-if (Get-Module -ListAvailable PSReadLine) {
-    $readLine = "$PSScriptRoot\PSReadLine\PSReadLine.psd1"
-    if ($PSVersionTable.PSVersion.Major -eq 5 -and (Test-Path -LiteralPath $readLine)) {
-        Import-Module $readLine
-    } else {
-        Import-Module PSReadLine
-    }
+# The console loads PSReadLine before the profile. Mixing versions breaks input.
+if (!(Get-Module PSReadLine) -and (Get-Module -ListAvailable PSReadLine)) {
+    Import-Module PSReadLine
+}
+if (Get-Module PSReadLine) {
     Set-PSReadLineKeyHandler -Key Tab -Function MenuComplete
     Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
     Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
