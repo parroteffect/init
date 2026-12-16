@@ -1,6 +1,5 @@
 $ErrorActionPreference = 'Stop'
-. "$PSScriptRoot\..\settings_init\windows-files.ps1"
-. "$PSScriptRoot\..\settings_init\windows-packages.ps1"
+. "$PSScriptRoot\..\settings_init\init_common.ps1"
 $root = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { "$HOME\.codex" }
 $file = Join-Path $root 'config.toml'
 $content = if (Test-Path -LiteralPath $file) { [IO.File]::ReadAllText($file) } else { '' }

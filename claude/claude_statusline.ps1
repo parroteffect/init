@@ -1,6 +1,5 @@
 $ErrorActionPreference = 'Stop'
-. "$PSScriptRoot\..\settings_init\windows-files.ps1"
-. "$PSScriptRoot\..\settings_init\windows-packages.ps1"
+. "$PSScriptRoot\..\settings_init\init_common.ps1"
 $python = Get-InitPython
 $root = if ($env:CLAUDE_CONFIG_DIR) { $env:CLAUDE_CONFIG_DIR } else { "$HOME\.claude" }
 $settings = Join-Path $root 'settings.json'

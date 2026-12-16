@@ -1,1 +1,2 @@
-& "$PSScriptRoot\set-git-identity.ps1" -Name 'dongkuk' -Email 'dongkuk@mobilint.com'
+. "$PSScriptRoot\init_common.ps1"
+Set-InitGitIdentity -Name 'dongkuk' -Email 'dongkuk@mobilint.com'

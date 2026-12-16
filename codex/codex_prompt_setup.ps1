@@ -1,6 +1,6 @@
 ﻿param([string]$PromptDirectory = $env:SHARED_PROMPT_DIR)
 $ErrorActionPreference = 'Stop'
-. "$PSScriptRoot\..\settings_init\windows-files.ps1"
+. "$PSScriptRoot\..\settings_init\init_common.ps1"
 if (!$PromptDirectory) { $PromptDirectory = "$PSScriptRoot\..\settings_prompt" }
 $dir = (Get-Item -LiteralPath $PromptDirectory).FullName
 if (!(Test-Path -LiteralPath $dir -PathType Container) -or $dir.Contains('`')) {
