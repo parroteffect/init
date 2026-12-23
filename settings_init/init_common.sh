@@ -1274,6 +1274,7 @@ echo ""
 echo "Next steps:"
 echo "  1. Restart shell: exec zsh"
 echo "  2. Verify: /tmp/verify_setup.sh"
+echo "  3. Optional Codex/Claude accounts: bash settings_init/init_ai_accounts.sh"
 echo ""
 echo "Note: Icons require a Nerd Font in your terminal."
 
