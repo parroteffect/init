@@ -20,12 +20,6 @@ done <<< "$homes"
 while IFS=$'\t' read -r name home; do
     tool=${name%-*}
     mkdir -p "$home"
-    if [[ "$tool" == codex ]]; then
-        [[ -e "$home/config.toml" ]] || CODEX_HOME="$home" bash "$here/../codex/codex_statusline.sh"
-        [[ -e "$home/AGENTS.md" ]] || CODEX_HOME="$home" sh "$here/../codex/codex_prompt_setup.sh"
-    elif [[ ! -e "$home/settings.json" && ! -e "$home/statusline.py" ]]; then
-        CLAUDE_CONFIG_DIR="$home" bash "$here/../claude/claude_statusline.sh"
-    fi
 
     file="$bin/$name"
     {
