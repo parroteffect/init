@@ -68,14 +68,14 @@ chmod +x "$SCRIPT"
 # 2) settings.json에 statusLine 등록 (기존 설정 유지, 백업 생성)
 [ -f "$SETTINGS" ] && cp "$SETTINGS" "$SETTINGS.bak.$(date +%Y%m%d%H%M%S)"
 python3 - "$SETTINGS" "$SCRIPT" <<'PY'
-import json, os, sys
+import json, os, shlex, sys
 path, script = sys.argv[1], sys.argv[2]
 cfg = {}
 if os.path.exists(path):
     with open(path) as f:
         txt = f.read().strip()
         cfg = json.loads(txt) if txt else {}
-cfg["statusLine"] = {"type": "command", "command": f"python3 {script}", "padding": 0}
+cfg["statusLine"] = {"type": "command", "command": f"python3 {shlex.quote(script)}", "padding": 0}
 with open(path, "w") as f:
     json.dump(cfg, f, indent=2, ensure_ascii=False)
     f.write("\n")
