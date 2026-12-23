@@ -1,7 +1,20 @@
 # Codex와 Claude Code 계정별 실행
 
-Linux에서 Codex와 Claude Code를 설치한 뒤 `init` 폴더에서 한 번 실행한다.
+Codex와 Claude Code를 설치한 뒤 `init` 폴더에서 운영체제에 맞는 스크립트를 한 번 실행한다.
 전체 환경 초기화나 관리자 권한은 필요 없다.
+
+## Windows PowerShell 5.1 및 PowerShell 7
+
+```powershell
+.\settings_init\init_ai_accounts.ps1
+# 트래커가 다른 위치에 있다면
+.\settings_init\init_ai_accounts.ps1 -AccountsFile D:\tools\usage_tracker\accounts.toml
+```
+
+`$HOME\.local\bin`에 PowerShell 스크립트 네 개를 설치한다.
+이 폴더가 PATH에 없으면 사용자 PATH에 추가한다. 이미 열려 있는 다른 창에서는 새 탭을 연다.
+
+## Linux
 
 ```bash
 bash settings_init/init_ai_accounts.sh
@@ -12,6 +25,8 @@ bash settings_init/init_ai_accounts.sh /path/to/usage_tracker/accounts.toml
 명령은 `~/.local/bin`에 설치된다. 이 경로가 PATH에 없으면
 `export PATH="$HOME/.local/bin:$PATH"`를 셸 설정에 추가한다.
 `init_common.sh`로 설정한 zsh에는 이미 포함되어 있다.
+
+## 계정 선택과 로그인
 
 | 명령 | ../usage_tracker/accounts.toml에서 선택하는 항목 | 해당 항목이 없을 때 |
 | --- | --- | --- |

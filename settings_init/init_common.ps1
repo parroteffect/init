@@ -312,4 +312,7 @@ if (!$Check) {
     & "$PSScriptRoot\..\claude\claude_statusline.ps1"
 }
 Test-InitSetup
-if (!$Check) { Write-Host 'Open a new PowerShell tab to load the new profile.' }
+if (!$Check) {
+    Write-Host 'Open a new PowerShell tab to load the new profile.'
+    Write-Host 'Optional Codex/Claude accounts: .\settings_init\init_ai_accounts.ps1'
+}
